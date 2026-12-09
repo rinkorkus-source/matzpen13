@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>תיקון 13 לעסקים קטנים</title>
+<meta name="claude:search" content="מדריך קצר בעברית לבעלי עסקים קטנים על חוק הגנת הפרטיות ותיקון 13: מה נחשב מאגר מידע, מתי צריך לרשום מאגר, אילו חובות חלות על כל עסק, ומה לעשות השנה. עמוד קריאה נקי בלבן ובירוק עם טבלה וקישור לכלי בדיקה עצמית.">
+<meta name="description" content="מה תיקון 13 לחוק הגנת הפרטיות אומר לעסק קטן: מה נחשב מאגר מידע, מתי צריך רישום, אילו חובות חלות על כולם, ומה לעשות השנה.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE plain explainer for a busy shop or service owner
+   IDEA a printed checklist card from a business advisor: verdict up top, a table of "does it apply to me"
+   PICTURE three examples of everyday databases shown as files, each stamped "מאגר מידע"
+   COLOUR white, ink #0b0b10, signal green #00a862, mist #eafaf2; night #07130d
+   TYPE Rubik 700 + Rubik 400
+   LAYOUT top bar, title over the three files, then a reading column with a side card */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e9f5ee);--mut:light-dark(#4a5450,#9fb5aa);--g:#00a862;--gd:light-dark(#00804a,#3bd38f);--mist:light-dark(#eafaf2,#0e2419);--line:light-dark(#d5e3dc,#1f3a2c);--card:light-dark(#fff,#0b1d14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.65 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1100px;margin-inline:auto}
+h1,h2{line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px)}
+h2{font-size:clamp(23px,2.4vw,28px);margin:34px 0 10px}
+a{color:var(--gd)}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.nav{border-bottom:1px solid var(--line);padding-block:14px}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.nav b{font-size:19px;margin-inline-end:auto}
+.nav a{text-decoration:none;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+.nav a.cta{background:var(--g);color:#fff;border-radius:10px;padding:0 16px;font-weight:500}
+</style>
+<nav class="band nav"><div class="wrap"><b>מצפן תיקון 13</b><a href="business.html" aria-current="page">לעסקים קטנים</a><a href="clinic.html">לקליניקות</a><a class="cta" href="index.html">לבדיקה העצמית</a></div></nav>
+
+<style>
+.hero{background:var(--mist);border-bottom:1px solid var(--line)}
+.hero p{max-width:60ch;margin:14px 0 0;color:var(--mut)}
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.file{background:var(--card);border:1px solid var(--line);border-radius:4px 18px 4px 4px;padding:18px 16px 16px;position:relative;min-height:120px}
+.file b{display:block;font-size:18px}
+.file small{color:var(--mut);font-size:14px}
+.stamp{position:absolute;inset-inline-start:12px;bottom:12px;border:2px solid var(--g);color:var(--gd);border-radius:6px;padding:2px 8px;font-size:14px;font-weight:700;transform:rotate(-6deg)}
+@media(max-width:640px){.files{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header class="band hero"><div class="wrap">
+  <h1>תיקון 13 לעסקים קטנים</h1>
+  <p>רוב העסקים הקטנים לא צריכים לרשום מאגר מידע. אבל כל עסק שמחזיק מידע על אנשים צריך לעמוד בשאר החובות שבחוק ובתקנות האבטחה.</p>
+  <div class="files" aria-label="דוגמאות למאגרי מידע">
+    <div class="file"><b>רשימת לקוחות</b><small>אקסל, מערכת חשבוניות, CRM</small><span class="stamp">מאגר מידע</span></div>
+    <div class="file"><b>רשימת דיוור</b><small>מנויים לניוזלטר או לוואטסאפ</small><span class="stamp">מאגר מידע</span></div>
+    <div class="file"><b>קבצים בענן</b><small>טפסים, צילומי תעודות, הזמנות</small><span class="stamp">מאגר מידע</span></div>
+  </div>
+</div></header>
+
+<style>
+.body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start}
+.body p{margin:0 0 12px;max-width:68ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--mut)}
+td:last-child{white-space:nowrap;color:var(--gd)}
+ul.do{padding-inline-start:20px;margin:0}
+ul.do li{margin-bottom:8px}
+.side{position:sticky;top:16px;background:var(--g);color:#fff;border-radius:16px;padding:20px}
+.side h3{font-size:20px;margin:0 0 8px}
+.side p{margin:0 0 14px}
+.side a{display:flex;align-items:center;justify-content:center;min-height:44px;background:#fff;color:#0b0b10;border-radius:10px;text-decoration:none;font-weight:500}
+@media(max-width:820px){.body{grid-template-columns:minmax(0,1fr)}.side{position:static}}
+</style>
+<main class="band"><div class="wrap body">
+<article>
+  <h2>האם זה חל עליי?</h2>
+  <div class="scroll"><table>
+    <thead><tr><th>חובה</th><th>על מי</th><th>מקור</th></tr></thead>
+    <tbody>
+      <tr><td>רישום המאגר לפני הקמתו</td><td>מאגר שמטרתו העיקרית מסירת מידע לאחרים או דיוור ישיר, עם יותר מ-10,000 אנשים; גוף ציבורי</td><td>סעיף 8א</td></tr>
+      <tr><td>הודעה לרשות להגנת הפרטיות</td><td>מאגר עם מידע רגיש על 100,000 אנשים ומעלה</td><td>סעיף 8א</td></tr>
+      <tr><td>הודעה לאנשים כשאוספים מהם מידע</td><td>כל עסק</td><td>סעיף 11</td></tr>
+      <tr><td>עיון, תיקון ומחיקה לפי בקשה</td><td>כל עסק</td><td>סעיפים 13, 14</td></tr>
+      <tr><td>שמירה על סודיות</td><td>בעל העסק, עובדים וספקים</td><td>סעיף 16</td></tr>
+      <tr><td>אבטחת מידע לפי התקנות</td><td>כל עסק, לפי רמת האבטחה של המאגר</td><td>סעיף 17, תקנות 2017</td></tr>
+    </tbody>
+  </table></div>
+
+  <h2>מה לעשות השנה</h2>
+  <ul class="do">
+    <li>לבדוק באיזו רמת אבטחה המאגר שלכם. זה קובע אילו תקנות חלות.</li>
+    <li>להוסיף לטפסים ולאתר הודעה ברורה על איסוף המידע: מטרה, מי אחראי, למי יימסר, וזכות עיון ותיקון.</li>
+    <li>לכתוב מסמך הגדרות מאגר, ולסקור אותו עד 31 בדצמבר בכל שנה.</li>
+    <li>משתמש וסיסמה אישיים לכל מי שניגש למידע, ועדכוני אבטחה למחשבים ולמערכות.</li>
+    <li>לבדוק את הספקים שנחשפים למידע (ענן, מערכת דיוור, הנהלת חשבונות), ולקבוע איתם תנאים לשמירה עליו.</li>
+  </ul>
+
+  <h2>למה עכשיו</h2>
+  <p>תיקון 13 נכנס לתוקף ב-14 באוגוסט 2025, ונתן לרשות להגנת הפרטיות סמכות להטיל עיצומים כספיים. החובות עצמן לא חדשות, אבל עכשיו יש להן מחיר.</p>
+
+  <p style="color:var(--mut);font-size:15px;margin-top:28px">מבוסס על חוק הגנת הפרטיות כפי שתוקן בתיקון 13, תקנות הגנת הפרטיות (אבטחת מידע), התשע"ז-2017, ו<a href="https://www.gov.il/BlobFolder/generalpage/manager_duties/he/InfoDuties_new.pdf">מסמך החובות של הרשות להגנת הפרטיות</a>. מידע כללי, לא ייעוץ משפטי.</p>
+</article>
+<aside class="side">
+  <h3>מה זה אומר לעסק שלך?</h3>
+  <p>10 שאלות, חמש דקות, ורשימת משימות לפי העסק שלך.</p>
+  <a href="index.html">לבדיקה העצמית</a>
+</aside>
+</div></main>
+</body>
+</html>
