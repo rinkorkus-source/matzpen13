@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מצפן תיקון 13</title>
+<meta name="claude:search" content="כלי בדיקה עצמית בעברית לעסקים קטנים וקליניקות לפי חוק הגנת הפרטיות ותיקון 13. עונים על כמה שאלות על המאגר ומקבלים את רמת האבטחה, את החובות הרלוונטיות עם מספרי הסעיפים, רשימת משימות לסימון ולוח מועדים שנתי. עיצוב נקי בלבן ובירוק, עם סרגל רמות אבטחה גדול.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work tool for a small-business owner, calm and exact
+   IDEA an inspector's compliance card: one scale, a stamped verdict, a checklist with clause numbers
+   PICTURE a large four-step security-level scale with a marker that moves as answers change
+   COLOUR white ground, ink #0b0b10, signal green #00a862 band behind the result, mist #eafaf2; night #07130d
+   TYPE Rubik 700 display + Rubik 400 text (Hebrew)
+   LAYOUT laptop: questions right, sticky result left; phone: title, result, questions, checklist */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#07130d);--ink:light-dark(#0b0b10,#e9f5ee);--mut:light-dark(#4a5450,#9fb5aa);--g:#00a862;--gd:light-dark(#00804a,#3bd38f);--mist:light-dark(#eafaf2,#0e2419);--line:light-dark(#d5e3dc,#1f3a2c);--card:light-dark(#ffffff,#0b1d14);--warn:light-dark(#b45309,#f5a524)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2,h3{line-height:1.08;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,48px);font-weight:700}
+h2{font-size:clamp(24px,2.6vw,30px);font-weight:700}
+button,input,select{font:inherit;font-size:16px}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{border-bottom:1px solid var(--line);padding-block:14px}
+.nav .wrap{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
+.nav b{font-size:19px;margin-inline-end:auto}
+.nav a{text-decoration:none;color:var(--ink);min-height:44px;display:inline-flex;align-items:center}
+</style>
+<nav class="band nav"><div class="wrap"><b>מצפן תיקון 13</b><a href="business.html">מדריך לעסקים קטנים</a><a href="clinic.html">מדריך לקליניקות</a></div></nav>
+<style>
+.top{border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+.top p{margin:10px 0 0;max-width:62ch;color:var(--mut)}
+.reset{background:none;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer}
+.reset:hover{border-color:var(--g)}
+</style>
+<header class="band top">
+  <div class="wrap">
+    <div>
+      <h1>מצפן תיקון 13</h1>
+      <p>בודקים בחמש דקות מה חוק הגנת הפרטיות דורש מהעסק שלך: באיזו רמת אבטחה המאגר שלך, אילו חובות חלות עליו, ומה צריך לעשות השנה.</p>
+    </div>
+    <button class="reset" id="reset" type="button">התחלה מחדש</button>
+  </div>
+</header>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.q{display:grid;gap:14px}
+.qi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.qi h3{font-size:17px;font-weight:500;margin-bottom:4px}
+.qi small{display:block;color:var(--mut);font-size:14px;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.opts span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;cursor:pointer;white-space:nowrap}
+.opts input:checked+span{background:var(--g);border-color:var(--g);color:#fff;font-weight:500}
+.opts input:focus-visible+span{outline:3px solid var(--g);outline-offset:2px}
+.sample{font-size:14px;color:var(--mut);margin:0 0 4px}
+.res{position:sticky;top:12px;background:var(--g);color:#fff;border-radius:18px;padding:clamp(18px,2.4vw,28px);display:grid;gap:18px}
+.res h2{color:#fff}
+.verdict{font-size:clamp(40px,5.6vw,64px);font-weight:700;line-height:1}
+.why{margin:0;font-size:16px;opacity:.95}
+.scale{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;position:relative;padding-top:30px}
+.step{background:rgba(255,255,255,.22);border-radius:8px;height:56px;display:flex;align-items:end;padding:8px;font-size:14px;line-height:1.2}
+.step.on{background:#fff;color:#0b0b10;font-weight:700}
+.step.past{background:rgba(255,255,255,.45)}
+.mark{position:absolute;top:0;width:25%;text-align:center;transition:inset-inline-start .4s ease;font-size:14px;font-weight:700}
+.mark::after{content:"";display:block;margin:4px auto 0;width:0;height:0;border-inline:8px solid transparent;border-top:10px solid #fff}
+.flags{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.flags li{background:rgba(255,255,255,.14);border-radius:10px;padding:10px 12px;font-size:15px}
+.flags b{font-weight:700}
+.prog{display:flex;align-items:center;gap:12px;font-size:15px}
+.bar{flex:1;height:10px;border-radius:99px;background:rgba(255,255,255,.3);overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .4s ease}
+@media(max-width:860px){.main{grid-template-columns:minmax(0,1fr)}.res{position:static;order:-1}}
+</style>
+<main class="band">
+  <div class="wrap main">
+    <section class="q" aria-label="שאלות על המאגר">
+      <p class="sample" id="sampleNote">התשובות כבר מסומנות לפי דוגמה: קליניקה פרטית עם שלושה אנשי צוות. שנו אותן לפי העסק שלכם.</p>
+      <div id="qs"></div>
+    </section>
+    <aside class="res" aria-live="polite">
+      <div>
+        <h2>רמת האבטחה של המאגר</h2>
+      </div>
+      <div class="scale" id="scale">
+        <div class="mark" id="mark">כאן</div>
+        <div class="step">מנוהל בידי יחיד</div>
+        <div class="step">בסיסית</div>
+        <div class="step">בינונית</div>
+        <div class="step">גבוהה</div>
+      </div>
+      <div class="verdict" id="verdict"></div>
+      <p class="why" id="why"></p>
+      <ul class="flags" id="flags"></ul>
+      <div class="prog"><span id="progTxt"></span><div class="bar"><i id="progBar"></i></div></div>
+    </aside>
+  </div>
+</main>
+
+<style>
+.list{background:var(--mist);border-block:1px solid var(--line)}
+.lh{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between;margin-bottom:18px}
+.lh p{margin:6px 0 0;color:var(--mut);max-width:64ch}
+.copy{background:var(--ink);color:var(--bg);border:0;border-radius:10px;padding:10px 18px;min-height:44px;cursor:pointer;font-weight:500}
+.grp{margin-top:22px}
+.grp h3{font-size:19px;margin-bottom:10px}
+.task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:start;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.task input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--g);cursor:pointer}
+.task label{cursor:pointer}
+.task .t{font-weight:500}
+.task .d{display:block;color:var(--mut);font-size:15px}
+.ref{font-size:13px;color:var(--gd);white-space:nowrap;padding-top:3px}
+.task.done .t{text-decoration:line-through;color:var(--mut)}
+@media(max-width:600px){.task{grid-template-columns:auto minmax(0,1fr)}.ref{grid-column:2}}
+</style>
+<section class="band list">
+  <div class="wrap">
+    <div class="lh">
+      <div>
+        <h2>מה צריך לעשות</h2>
+        <p>הרשימה נבנית לפי התשובות. מסמנים מה כבר נעשה, והסימונים נשמרים בדפדפן הזה.</p>
+      </div>
+      <button class="copy" id="copy" type="button">העתקת הדוח</button>
+    </div>
+    <div id="tasks"></div>
+  </div>
+</section>
+
+<style>
+.cal{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px;margin-top:16px}
+.ev{border-top:4px solid var(--g);background:var(--card);border-radius:0 0 12px 12px;padding:14px;border-inline:1px solid var(--line);border-bottom:1px solid var(--line)}
+.ev b{display:block;font-size:20px;white-space:nowrap}
+.ev span{color:var(--mut);font-size:15px}
+</style>
+<section class="band">
+  <div class="wrap">
+    <h2>לוח מועדים קבוע</h2>
+    <div class="cal" id="cal"></div>
+  </div>
+</section>
+
+<style>
+.foot{border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+.foot .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:20px 40px}
+.foot h3{font-size:17px;color:var(--ink);margin-bottom:6px}
+.foot a{color:var(--gd)}
+.foot p{margin:0 0 8px}
+</style>
+<footer class="band foot">
+  <div class="wrap">
+    <div>
+      <h3>על מה זה מבוסס</h3>
+      <p>חוק הגנת הפרטיות, התשמ"א-1981 כפי שתוקן בתיקון 13 (בתוקף מ-14.8.2025), ותקנות הגנת הפרטיות (אבטחת מידע), התשע"ז-2017. רשימת החובות של בעל שליטה במאגר נלקחה מהמסמך של הרשות להגנת הפרטיות.</p>
+      <p><a href="https://www.gov.il/BlobFolder/generalpage/manager_duties/he/InfoDuties_new.pdf">חובות בעל שליטה במאגר מידע – הרשות להגנת הפרטיות</a></p>
+    </div>
+    <div>
+      <h3>חשוב לדעת</h3>
+      <p>זה מידע כללי שעוזר להבין את החובות ולהתארגן. זה לא ייעוץ משפטי ולא עריכת מסמך משפטי עבורכם. במקרים גבוליים, או כשיש מידע רגיש בהיקף גדול, כדאי להתייעץ עם עורך דין שעוסק בפרטיות.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+{
+const Q=[
+ {id:"biz",t:"איזה עסק זה?",s:"משמש רק לניסוח הדוח.",o:[["clinic","קליניקה או מטפל/ת"],["shop","חנות או אתר מכירות"],["service","נותן/ת שירות"],["other","אחר"]]},
+ {id:"solo",t:"המאגר מנוהל בידי אדם אחד, ועוד לכל היותר שניים יכולים להשתמש בו?",s:"למשל עצמאי שרק הוא ועוד עובד אחד נכנסים לרשימת הלקוחות.",o:[["y","כן"],["n","לא"]]},
+ {id:"users",t:"כמה אנשים מורשים לגשת למידע?",s:"עובדים, שותפים, מזכירה, כל מי שיש לו משתמש.",o:[["3","עד 3"],["10","4 עד 10"],["100","11 עד 100"],["101","יותר מ-100"]]},
+ {id:"people",t:"על כמה אנשים יש מידע במאגר?",s:"לקוחות, מטופלים, מנויים, עובדים – כולם יחד.",o:[["s","פחות מ-10,000"],["m","10,000 עד 99,999"],["l","100,000 ומעלה"]]},
+ {id:"sens",t:"יש במאגר מידע רגיש?",s:"בריאות או נפש, מידע גנטי או ביומטרי, עבר פלילי, דעות או אמונות, מצב כלכלי, חיי משפחה ואישות.",o:[["y","כן"],["n","לא"]]},
+ {id:"staffonly",t:"המידע הוא רק על עובדים וספקים, לצורך ניהול העסק?",s:"בלי מידע רגיש מעבר למה שצריך לניהול שוטף.",o:[["y","כן"],["n","לא"]]},
+ {id:"secret",t:"חלה עליך חובת סודיות מקצועית?",s:"למשל רופא, פסיכולוג, מטפל רגשי, עורך דין, רואה חשבון.",o:[["y","כן"],["n","לא"]]},
+ {id:"sale",t:"המטרה העיקרית של המאגר היא למסור מידע לאחרים, או דיוור ישיר בשביל אחרים?",s:"רוב העסקים עונים כאן לא.",o:[["y","כן"],["n","לא"]]},
+ {id:"pub",t:"העסק הוא גוף ציבורי?",s:"משרד ממשלתי, רשות מקומית, תאגיד סטטוטורי.",o:[["y","כן"],["n","לא"]]},
+ {id:"vendors",t:"ספקים חיצוניים נחשפים למידע?",s:"ענן, CRM, מערכת תורים, הנהלת חשבונות, חברת דיוור.",o:[["y","כן"],["n","לא"]]}
+];
+const SAMPLE={biz:"clinic",solo:"n",users:"3",people:"s",sens:"y",staffonly:"n",secret:"y",sale:"n",pub:"n",vendors:"y"};
+const LV=["מנוהל בידי יחיד","בסיסית","בינונית","גבוהה"];
+let S={a:{...SAMPLE},done:{}};
+try{const r=JSON.parse(localStorage.getItem("m13")||"null");if(r&&r.a)S=r}catch(e){}
+const save=()=>{try{localStorage.setItem("m13",JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+
+$("qs").innerHTML=Q.map(q=>`<div class="qi"><h3 id="h_${q.id}">${q.t}</h3><small>${q.s}</small><div class="opts" role="radiogroup" aria-labelledby="h_${q.id}">${q.o.map(([v,l])=>`<label><input type="radio" name="${q.id}" id="${q.id}_${v}" value="${v}"><span>${l}</span></label>`).join("")}</div></div>`).join("");
+
+function level(a){
+  const users=+a.users, big=a.people==="l";
+  const solo=a.solo==="y"&&+a.users<=3&&a.sale!=="y"&&a.people==="s"&&a.secret!=="y";
+  if(solo) return {l:0,why:"מאגר שמנוהל בידי אדם אחד ועוד עד שני מורשים, בלי חובת סודיות מקצועית ועם פחות מ-10,000 אנשים."};
+  const sensMed=a.sens==="y"&&a.staffonly!=="y"&&users>10;
+  const med=a.sale==="y"||a.pub==="y"||sensMed;
+  if((a.sale==="y"||sensMed)&&(big||users>100)) return {l:3,why:"מאגר מסוג שחלה עליו הרמה הבינונית, עם 100,000 אנשים ומעלה או יותר מ-100 מורשים."};
+  if(med){
+    const r=a.sale==="y"?"מטרתו העיקרית מסירת מידע או דיוור ישיר.":a.pub==="y"?"בעל המאגר הוא גוף ציבורי.":"יש בו מידע רגיש ויותר מ-10 מורשים.";
+    return {l:2,why:"המאגר ברמה בינונית כי "+r};
+  }
+  let why="המאגר לא מנוהל בידי יחיד ולא עומד בתנאי הרמה הבינונית.";
+  if(a.sens==="y"&&users<=10) why="יש מידע רגיש, אבל עם 10 מורשים לכל היותר המאגר נשאר ברמה הבסיסית.";
+  if(a.secret==="y"&&a.solo==="y") why+=" חובת סודיות מקצועית מוציאה אותו מהגדרת מאגר שמנוהל בידי יחיד.";
+  return {l:1,why};
+}
+const T=[
+ {g:"חובות שחלות על כל מאגר",min:0,id:"purpose",t:"משתמשים במידע רק למטרה שלשמה נמסר",d:"שימוש למטרה אחרת הוא עבירה ועוולה.",r:"סעיף 8(ב), 2(9)"},
+ {g:"חובות שחלות על כל מאגר",min:0,id:"notice",t:"מודיעים לאנשים כשאוספים מהם מידע",d:"האם חובה למסור, לאיזו מטרה, מי בעל השליטה ואיך פונים אליו, למי יימסר המידע, וזכות העיון והתיקון.",r:"סעיף 11"},
+ {g:"חובות שחלות על כל מאגר",min:0,id:"access",t:"יש דרך לטפל בבקשת עיון במידע",d:"בעברית, בערבית או באנגלית.",r:"סעיף 13"},
+ {g:"חובות שחלות על כל מאגר",min:0,id:"fix",t:"יש דרך לטפל בבקשה לתקן או למחוק מידע",d:"כשהמידע לא נכון, לא שלם, לא ברור או לא מעודכן.",r:"סעיף 14"},
+ {g:"חובות שחלות על כל מאגר",min:0,id:"conf",t:"כל מי שנחשף למידע יודע שהוא חייב בסודיות",d:"גם עובדים ומחזיקים חיצוניים.",r:"סעיף 16"},
+ {g:"אבטחת מידע – בסיס לכל רמה",min:0,id:"defs",t:"מסמך הגדרות מאגר",d:"מה נאסף, לאיזו מטרה, סוגי המידע, העברות לחו״ל, הסיכונים העיקריים ובעלי התפקידים. מעדכנים אחרי כל שינוי מהותי.",r:"תקנה 2"},
+ {g:"אבטחת מידע – בסיס לכל רמה",min:0,id:"phys",t:"המערכות במקום מוגן",d:"מחשבים ושרתים לא חשופים לכל מי שנכנס.",r:"תקנה 6(א)"},
+ {g:"אבטחת מידע – בסיס לכל רמה",min:0,id:"auth",t:"רק מורשים נכנסים, עם זיהוי ואימות",d:"משתמש וסיסמה אישיים לכל אחד.",r:"תקנה 9(א)"},
+ {g:"אבטחת מידע – בסיס לכל רמה",min:0,id:"inc",t:"מתעדים אירועי אבטחה",d:"גם חשד לדליפה או גישה לא מורשית.",r:"תקנה 11(א)"},
+ {g:"אבטחת מידע – בסיס לכל רמה",min:0,id:"mobile",t:"מגבילים חיבור התקנים ניידים ומגנים על מידע שמועתק אליהם",d:"דיסק און קי, טלפון, מחשב נייד.",r:"תקנה 12"},
+ {g:"אבטחת מידע – בסיס לכל רמה",min:0,id:"upd",t:"מערכות מעודכנות ומופרדות כראוי",d:"עדכוני אבטחה בזמן.",r:"תקנה 13"},
+ {g:"אבטחת מידע – בסיס לכל רמה",min:0,id:"net",t:"הגנה על התקשורת",d:"הגנה מחשיפה לאינטרנט, הצפנה ובקרה על גישה מרחוק.",r:"תקנה 14"},
+ {g:"רמה בסיסית ומעלה",min:1,id:"proc",t:"נוהל אבטחת מידע כתוב",d:"מחייב את כל המורשים. סוקרים אותו לפחות פעם בשנה.",r:"תקנה 4"},
+ {g:"רמה בסיסית ומעלה",min:1,id:"map",t:"מיפוי מערכות עדכני",d:"רשימת המערכות והתוכנות שבהן נמצא המידע.",r:"תקנה 5"},
+ {g:"רמה בסיסית ומעלה",min:1,id:"hr",t:"בודקים לפני שנותנים הרשאה, ומדריכים",d:"לפני מתן גישה או הרחבתה.",r:"תקנה 7(א)-(ב)"},
+ {g:"רמה בסיסית ומעלה",min:1,id:"perm",t:"כל אחד ניגש רק למה שהוא צריך, ויש רשימת הרשאות עדכנית",d:"מעדכנים כשמישהו עוזב או מחליף תפקיד.",r:"תקנה 8"},
+ {g:"רמה בסיסית ומעלה",min:1,id:"inc2",t:"נוהל טיפול באירועי אבטחה",d:"מי עושה מה כשמשהו קורה.",r:"תקנה 11(ב)"},
+ {g:"רמה בינונית ומעלה",min:2,id:"log",t:"תיעוד אוטומטי של גישה למאגר",d:"ובדיקה שגרתית של התיעוד.",r:"תקנה 10"},
+ {g:"רמה בינונית ומעלה",min:2,id:"physlog",t:"תיעוד כניסה ויציאה מאזור המערכות",d:"ובקרה על ציוד שנכנס ויוצא.",r:"תקנה 6(ב)"},
+ {g:"רמה בינונית ומעלה",min:2,id:"train",t:"הדרכה תקופתית לכל המורשים",d:"לפחות פעם בשנתיים.",r:"תקנה 7(ג)"},
+ {g:"רמה בינונית ומעלה",min:2,id:"pwd",t:"החלפת סיסמאות",d:"לפחות פעם בשישה חודשים.",r:"תקנה 9(ב)"},
+ {g:"רמה בינונית ומעלה",min:2,id:"rev",t:"דיון תקופתי באירועי אבטחה, ודיווח על אירוע חמור",d:"פעם בשנה ברמה בינונית, פעם ברבעון ברמה גבוהה.",r:"תקנה 11(ג)-(ד)"},
+ {g:"רמה בינונית ומעלה",min:2,id:"audit",t:"ביקורת פנימית או חיצונית",d:"לפחות פעם ב-24 חודשים.",r:"תקנה 16"},
+ {g:"רמה גבוהה",min:3,id:"risk",t:"סקר סיכונים",d:"לפחות פעם ב-18 חודשים.",r:"תקנה 5(ג)"},
+ {g:"רמה גבוהה",min:3,id:"pen",t:"מבדקי חדירות",d:"לפחות פעם ב-18 חודשים.",r:"תקנה 5(ד)"}
+];
+function extra(a,L){
+  const x=[];
+  if(a.vendors==="y"){
+    if(L>=1) x.push({g:"ספקים חיצוניים",id:"out",t:"בודקים את הספק, קובעים תנאים בחוזה ומפקחים עליו",d:"הספק מדווח לפחות פעם בשנה.",r:"תקנה 15"});
+    x.push({g:"ספקים חיצוניים",id:"sup",t:"מפקחים על המחזיק החיצוני",d:"האחריות לפעולות הספק נשארת אצל בעל השליטה.",r:"תקנה 15, מסמך הרשות"});
+  }
+  return x;
+}
+function flags(a,L){
+  const f=[];
+  if(a.sale==="y"&&a.people!=="s") f.push("<b>חובת רישום המאגר</b> לפני הקמתו: מטרתו מסירת מידע או דיוור ישיר, ויש בו יותר מ-10,000 אנשים. סעיף 8א");
+  else if(a.pub==="y") f.push("<b>חובת רישום המאגר:</b> גוף ציבורי, אלא אם המאגר כולל רק מידע על עובדי הגוף. סעיף 8א");
+  else if(a.sens==="y"&&a.people==="l") f.push("<b>חובת הודעה לרשות:</b> מידע רגיש על 100,000 אנשים ומעלה. מצרפים את מסמך הגדרות המאגר. סעיף 8א");
+  else f.push("<b>אין חובת רישום או הודעה</b> לפי התשובות. כל שאר החובות עדיין חלות.");
+  if(a.pub==="y") f.push("<b>חובה למנות ממונה על אבטחת מידע</b> בגוף ציבורי.");
+  if(a.pub==="y"||a.sale==="y"||(a.sens==="y"&&a.people==="l")) f.push("<b>ייתכן שחובה למנות ממונה על הגנת הפרטיות (DPO).</b> לבדוק מול סעיף 17ב1 וגילוי הדעת של הרשות מיולי 2026.");
+  return f;
+}
+function calendar(L,a){
+  const c=[["31 בדצמבר","סקירה שנתית של מסמך הגדרות המאגר, ובדיקה שאין מידע עודף"]];
+  if(L>=1) c.push(["פעם בשנה","סקירת נוהל האבטחה"]);
+  if(L>=1&&a.vendors==="y") c.push(["פעם בשנה","דיווח מהספק החיצוני"]);
+  if(L>=2) c.push(["כל 6 חודשים","החלפת סיסמאות"],["כל שנתיים","הדרכת מורשים וביקורת"],[L===3?"כל רבעון":"פעם בשנה","דיון באירועי אבטחה"]);
+  if(L===3) c.push(["כל 18 חודשים","סקר סיכונים ומבדק חדירות"]);
+  return c;
+}
+let cur=[];
+function render(){
+  const a=S.a;
+  Q.forEach(q=>{const el=$(q.id+"_"+a[q.id]);if(el)el.checked=true});
+  const {l:L,why}=level(a);
+  document.querySelectorAll("#scale .step").forEach((s,i)=>{s.className="step"+(i===L?" on":i<L?" past":"")});
+  $("mark").style.insetInlineStart=(L*25)+"%";
+  $("verdict").textContent=L===0?"יחיד":LV[L];
+  $("why").textContent=why;
+  $("flags").innerHTML=flags(a,L).map(x=>`<li>${x}</li>`).join("");
+  cur=T.filter(t=>t.min<=L).concat(extra(a,L));
+  const groups=[...new Set(cur.map(t=>t.g))];
+  $("tasks").innerHTML=groups.map(g=>`<div class="grp"><h3>${g}</h3>${cur.filter(t=>t.g===g).map(t=>`<div class="task${S.done[t.id]?" done":""}"><input type="checkbox" id="c_${t.id}" ${S.done[t.id]?"checked":""}><label for="c_${t.id}"><span class="t">${t.t}</span><span class="d">${t.d}</span></label><span class="ref">${t.r}</span></div>`).join("")}</div>`).join("");
+  const n=cur.filter(t=>S.done[t.id]).length;
+  $("progTxt").textContent=`${n} מתוך ${cur.length} בוצעו`;
+  $("progBar").style.width=(cur.length?n/cur.length*100:0)+"%";
+  $("cal").innerHTML=calendar(L,a).map(([w,d])=>`<div class="ev"><b>${w}</b><span>${d}</span></div>`).join("");
+  $("sampleNote").hidden=JSON.stringify(a)!==JSON.stringify(SAMPLE);
+}
+$("qs").addEventListener("change",e=>{if(e.target.name){S.a[e.target.name]=e.target.value;save();render()}});
+$("tasks").addEventListener("change",e=>{if(e.target.id&&e.target.id.startsWith("c_")){S.done[e.target.id.slice(2)]=e.target.checked;save();render()}});
+$("reset").addEventListener("click",()=>{S={a:{...SAMPLE},done:{}};save();render()});
+$("copy").addEventListener("click",async()=>{
+  const a=S.a,{l:L,why}=level(a);
+  const txt=["מצפן תיקון 13 – דוח בדיקה עצמית","רמת אבטחה: "+LV[L],why,"",...flags(a,L).map(x=>"• "+x.replace(/<[^>]+>/g,"")),"","משימות:",...cur.map(t=>(S.done[t.id]?"[V] ":"[ ] ")+t.t+" ("+t.r+")"),"","מועדים:",...calendar(L,a).map(([w,d])=>w+" – "+d),"","מידע כללי, לא ייעוץ משפטי."].join("\n");
+  try{await navigator.clipboard.writeText(txt);$("copy").textContent="הועתק"}catch(e){$("copy").textContent="ההעתקה נחסמה"}
+  setTimeout(()=>{$("copy").textContent="העתקת הדוח"},2000);
+});
+render();
+}
+</script>
+</body>
+</html>
