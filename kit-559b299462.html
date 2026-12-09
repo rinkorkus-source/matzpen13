@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ערכת יישום תיקון 13</title>
+<meta name="claude:search" content="ערכת עבודה בעברית ליישום חוק הגנת הפרטיות ותקנות אבטחת מידע בעסק קטן: טבלאות למילוי של מיפוי מערכות, הרשאות, ספקים חיצוניים ויומן אירועי אבטחה, בדיקת הודעת איסוף, שאלון להכנת מסמך הגדרות מאגר וסקירה שנתית. נשמר בדפדפן ואפשר להעתיק הכל כטקסט.">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work binder for a small-business owner, orderly and calm
+   IDEA a ring binder of compliance forms, each tab a numbered register with its clause in the corner
+   PICTURE the binder's tab strip with a completion meter per register, sticky at the top
+   COLOUR white, ink #0b0b10, signal green #00a862, mist #eafaf2; night #07130d
+   TYPE Rubik 700 + Rubik 400
+   LAYOUT title, tab strip with meters, then one register per band; phone stacks rows as cards */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#07130d);--ink:light-dark(#0b0b10,#e9f5ee);--mut:light-dark(#4a5450,#9fb5aa);--g:#00a862;--gd:light-dark(#00804a,#3bd38f);--mist:light-dark(#eafaf2,#0e2419);--line:light-dark(#d5e3dc,#1f3a2c);--card:light-dark(#fff,#0b1d14)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(22px,3.5vw,48px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin-inline:auto}
+h1,h2{line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px)}
+h2{font-size:clamp(22px,2.4vw,28px)}
+button,input,select,textarea{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.head{border-bottom:1px solid var(--line)}
+.head .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+.head p{margin:10px 0 0;color:var(--mut);max-width:64ch}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btn{min-height:44px;border-radius:10px;padding:0 16px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.btn.p{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:500}
+.tabs{position:sticky;top:0;z-index:5;background:var(--g);color:#fff}
+.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:10px}
+.tabs a{flex:none;color:#fff;text-decoration:none;background:rgba(255,255,255,.16);border-radius:10px;padding:8px 12px;min-height:44px;display:grid;gap:4px;min-width:118px}
+.tabs a span{font-size:14px;white-space:nowrap}
+.tabs a i{display:block;height:6px;border-radius:9px;background:rgba(255,255,255,.3);overflow:hidden}
+.tabs a i b{display:block;height:100%;background:#fff;width:0}
+.tabs .wrap{padding-left:max(5vw,16px);padding-right:max(5vw,16px);max-width:none}
+</style>
+<header class="band head"><div class="wrap">
+  <div>
+    <h1>ערכת יישום תיקון 13</h1>
+    <p>שבעה טפסי עבודה שממלאים בעצמכם, לפי חוק הגנת הפרטיות ותקנות אבטחת מידע. הכל נשמר בדפדפן הזה בלבד. כדאי להעתיק את התיק ולשמור אותו אצלכם.</p>
+  </div>
+  <div class="btns"><button class="btn p" id="copyAll" type="button">העתקת כל התיק</button><button class="btn" id="clear" type="button">ניקוי הכל</button></div>
+</div></header>
+<nav class="tabs" aria-label="טפסים"><div class="wrap" id="tabs"></div></nav>
+
+<style>
+.reg{border-bottom:1px solid var(--line)}
+.reg:nth-of-type(even){background:var(--mist)}
+.rh{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline;justify-content:space-between;margin-bottom:6px}
+.rh em{font-style:normal;color:var(--gd);font-size:14px;white-space:nowrap}
+.rd{color:var(--mut);margin:0 0 14px;max-width:72ch}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px}
+th,td{padding:8px;border-bottom:1px solid var(--line);text-align:start;vertical-align:top}
+th{font-weight:500;font-size:14px;color:var(--mut);white-space:nowrap}
+td input,td select{width:100%;min-width:9em;min-height:40px;border:1px solid var(--line);border-radius:8px;padding:6px 8px;background:var(--bg)}
+td.x{width:48px}
+.del{width:40px;height:40px;border-radius:8px;border:1px solid var(--line);background:none;cursor:pointer}
+.add{margin-top:10px}
+.chk{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.chk label{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--g)}
+.qa{display:grid;gap:12px}
+.qa label{display:grid;gap:6px;font-weight:500}
+.qa small{font-weight:400;color:var(--mut)}
+.qa textarea{min-height:84px;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card);resize:vertical}
+@media(max-width:700px){
+ table,tbody,tr,td{display:block;border:0}
+ thead{display:none}
+ tr{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;margin-bottom:10px}
+ td{display:grid;gap:4px;padding:4px}
+ td::before{content:attr(data-l);font-size:14px;color:var(--mut)}
+ td.x::before{content:""}
+}
+.foot{color:var(--mut);font-size:15px}
+.foot p{margin:0;max-width:80ch}
+</style>
+<main id="regs"></main>
+<footer class="band foot"><div class="wrap"><p>הטפסים מבוססים על חוק הגנת הפרטיות, התשמ"א-1981 כפי שתוקן בתיקון 13, ועל תקנות הגנת הפרטיות (אבטחת מידע), התשע"ז-2017. אלה כלי עבודה לארגון עצמי, לא מסמך משפטי ולא ייעוץ משפטי.</p></div></footer>
+
+<script>
+{
+const R=[
+ {id:"map",n:"1",t:"מיפוי מערכות",ref:"תקנה 5",d:"כל מקום שבו נשמר מידע על אנשים: תוכנות, ענן, מחשבים, קלסרים.",type:"table",cols:[["sys","מערכת או מקום"],["what","איזה מידע"],["where","איפה זה יושב",["ענן","מחשב בעסק","טלפון","נייר"]],["vendor","ספק"],["sens","מידע רגיש?",["לא","כן"]]],ex:[{sys:"מערכת תורים",what:"שם, טלפון, סיבת הפנייה",where:"ענן",vendor:"ספק המערכת",sens:"כן"},{sys:"אקסל לקוחות",what:"שם, טלפון, מייל",where:"מחשב בעסק",vendor:"",sens:"לא"}]},
+ {id:"perm",n:"2",t:"רשימת הרשאות",ref:"תקנה 8",d:"מי ניגש לאיזה מידע. מעדכנים כשמישהו מצטרף, מחליף תפקיד או עוזב.",type:"table",cols:[["who","שם"],["role","תפקיד"],["sys","לאילו מערכות"],["lvl","גישה",["צפייה","עריכה","מנהל"]],["from","מתאריך","date"],["to","עד תאריך","date"]],ex:[{who:"בעלת העסק",role:"מנהלת",sys:"הכל",lvl:"מנהל",from:"",to:""}]},
+ {id:"vend",n:"3",t:"ספקים חיצוניים",ref:"תקנה 15",d:"כל גורם חיצוני שנחשף למידע. בעל השליטה נשאר אחראי למה שהספק עושה.",type:"table",cols:[["name","ספק"],["data","איזה מידע הוא רואה"],["terms","תנאי אבטחה בחוזה?",["לא","כן"]],["report","דיווח שנתי התקבל?",["לא","כן"]],["date","תאריך בדיקה","date"]],ex:[{name:"ספק מערכת התורים",data:"פרטי לקוחות ותורים",terms:"לא",report:"לא",date:""}]},
+ {id:"inc",n:"4",t:"יומן אירועי אבטחה",ref:"תקנה 11",d:"כל אירוע או חשד: מחשב שנגנב, סיסמה שדלפה, מייל שנשלח לנמען הלא נכון.",type:"table",cols:[["date","תאריך","date"],["what","מה קרה"],["done","מה נעשה"],["who","מי טיפל"]],ex:[]},
+ {id:"notice",n:"5",t:"בדיקת הודעה באיסוף מידע",ref:"סעיף 11",d:"בכל טופס, אתר או שיחה שבהם אוספים מידע, ההודעה צריכה לכלול:",type:"check",items:["האם יש חובה חוקית למסור את המידע, או שזה תלוי בהסכמה, ומה קורה אם לא מוסרים","לאיזו מטרה מבקשים את המידע","שם בעל השליטה ודרכי ההתקשרות איתו","למי המידע יימסר, ולאיזו מטרה","שיש זכות לעיין במידע ולבקש לתקן אותו"]},
+ {id:"defs",n:"6",t:"הכנה למסמך הגדרות מאגר",ref:"תקנה 2",d:"התשובות שלכם לנושאים שהמסמך צריך לכסות. מעדכנים אחרי כל שינוי מהותי.",type:"qa",qs:[["collect","איך נאסף המידע ואיך משתמשים בו?","טפסים, אתר, טלפון, הפניות"],["purpose","לאילו מטרות?","טיפול, חשבוניות, תזכורות"],["types","אילו סוגי מידע?","פרטי קשר, בריאות, תשלומים"],["abroad","האם מידע מועבר אל מחוץ לישראל?","למשל שרתי ענן בחו״ל"],["risks","מה הסיכונים העיקריים?","גניבת מחשב, סיסמה חלשה, ספק שנפרץ"],["roles","מי בעלי התפקידים?","בעל השליטה, ממונה אבטחה אם מונה"]]},
+ {id:"annual",n:"7",t:"סקירה שנתית",ref:"עד 31 בדצמבר",d:"פעם בשנה עוברים על הכל.",type:"check",items:["עברתי על מסמך הגדרות המאגר ועדכנתי שינויים (תקנה 2)","בדקתי שאין מידע שכבר לא צריך, ומחקתי (תקנה 2)","סקרתי את נוהל האבטחה (תקנה 4)","עדכנתי את מיפוי המערכות (תקנה 5)","עדכנתי את רשימת ההרשאות והסרתי מי שעזב (תקנה 8)","קיבלתי דיווח מכל ספק חיצוני (תקנה 15)","עברתי על יומן אירועי האבטחה (תקנה 11)"]}
+];
+let S={};
+try{S=JSON.parse(localStorage.getItem("m13kit")||"{}")}catch(e){S={}}
+R.forEach(r=>{if(!S[r.id])S[r.id]=r.type==="table"?r.ex.map(x=>({...x})):{}});
+const save=()=>{try{localStorage.setItem("m13kit",JSON.stringify(S))}catch(e){}};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=id=>document.getElementById(id);
+function pct(r){
+  const v=S[r.id];
+  if(r.type==="table")return v.length?Math.min(100,v.filter(row=>Object.values(row).some(x=>x)).length*34):0;
+  if(r.type==="check")return Math.round(r.items.filter((_,i)=>v[i]).length/r.items.length*100);
+  return Math.round(r.qs.filter(([k])=>(v[k]||"").trim()).length/r.qs.length*100);
+}
+function cell(r,ri,[k,l,o]){
+  const v=esc(S[r.id][ri][k]);
+  if(Array.isArray(o))return `<td data-l="${l}"><select data-r="${r.id}" data-i="${ri}" data-k="${k}" aria-label="${l}">${o.map(x=>`<option${S[r.id][ri][k]===x?" selected":""}>${x}</option>`).join("")}</select></td>`;
+  return `<td data-l="${l}"><input type="${o==="date"?"date":"text"}" data-r="${r.id}" data-i="${ri}" data-k="${k}" value="${v}" aria-label="${l}"></td>`;
+}
+function body(r){
+  if(r.type==="table")return `<div class="scroll"><table><thead><tr>${r.cols.map(c=>`<th>${c[1]}</th>`).join("")}<th></th></tr></thead><tbody>${S[r.id].map((_,i)=>`<tr>${r.cols.map(c=>cell(r,i,c)).join("")}<td class="x"><button class="del" type="button" data-del="${r.id}" data-i="${i}" aria-label="מחיקת שורה">✕</button></td></tr>`).join("")}</tbody></table></div><button class="btn add" type="button" data-add="${r.id}">הוספת שורה</button>`;
+  if(r.type==="check")return `<ul class="chk">${r.items.map((t,i)=>`<li><label><input type="checkbox" data-c="${r.id}" data-i="${i}"${S[r.id][i]?" checked":""}><span>${t}</span></label></li>`).join("")}</ul>`;
+  return `<div class="qa">${r.qs.map(([k,q,h])=>`<label>${q} <small>${h}</small><textarea data-q="${r.id}" data-k="${k}">${esc(S[r.id][k])}</textarea></label>`).join("")}</div>`;
+}
+function render(){
+  $("regs").innerHTML=R.map(r=>`<section class="band reg" id="${r.id}"><div class="wrap"><div class="rh"><h2>${r.n}. ${r.t}</h2><em>${r.ref}</em></div><p class="rd">${r.d}</p>${body(r)}</div></section>`).join("");
+  meters();
+}
+function meters(){$("tabs").innerHTML=R.map(r=>`<a href="#${r.id}"><span>${r.n}. ${r.t}</span><i><b style="width:${pct(r)}%"></b></i></a>`).join("")}
+document.addEventListener("input",e=>{const d=e.target.dataset;
+  if(d.r){S[d.r][+d.i][d.k]=e.target.value;save();meters()}
+  if(d.q){S[d.q][d.k]=e.target.value;save();meters()}
+});
+document.addEventListener("change",e=>{const d=e.target.dataset;
+  if(d.c){S[d.c][d.i]=e.target.checked;save();meters()}
+  if(d.r&&e.target.tagName==="SELECT"){S[d.r][+d.i][d.k]=e.target.value;save();meters()}
+});
+document.addEventListener("click",e=>{const d=e.target.dataset;
+  if(d.add){const r=R.find(x=>x.id===d.add);const row={};r.cols.forEach(([k,,o])=>row[k]=Array.isArray(o)?o[0]:"");S[d.add].push(row);save();render();}
+  if(d.del){S[d.del].splice(+d.i,1);save();render();}
+});
+$("clear").addEventListener("click",()=>{const b=$("clear");if(b.dataset.sure){S={};R.forEach(r=>S[r.id]=r.type==="table"?[]:{});save();render();b.textContent="ניקוי הכל";delete b.dataset.sure}else{b.dataset.sure=1;b.textContent="ללחוץ שוב לאישור";setTimeout(()=>{b.textContent="ניקוי הכל";delete b.dataset.sure},3000)}});
+$("copyAll").addEventListener("click",async()=>{
+  const out=["ערכת יישום תיקון 13 – התיק שלי",""];
+  R.forEach(r=>{out.push(`${r.n}. ${r.t} (${r.ref})`);const v=S[r.id];
+    if(r.type==="table")v.forEach(row=>out.push("• "+r.cols.map(([k,l])=>`${l}: ${row[k]||"-"}`).join(" | ")));
+    if(r.type==="check")r.items.forEach((t,i)=>out.push((v[i]?"[V] ":"[ ] ")+t));
+    if(r.type==="qa")r.qs.forEach(([k,q])=>out.push(q+" "+(v[k]||"-")));
+    out.push("")});
+  try{await navigator.clipboard.writeText(out.join("\n"));$("copyAll").textContent="הועתק"}catch(e){$("copyAll").textContent="ההעתקה נחסמה"}
+  setTimeout(()=>{$("copyAll").textContent="העתקת כל התיק"},2000);
+});
+render();
+}
+</script>
+</body>
+</html>
